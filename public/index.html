@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Travelgram Demo</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#fan" data-route="fan" aria-label="Travelgram inicio">
+          <span class="brand-mark">T</span>
+          <span>
+            <strong>Travelgram</strong>
+            <small>Demo local</small>
+          </span>
+        </a>
+
+        <nav class="nav">
+          <a href="#instagram" data-route="instagram">Instagram fake</a>
+          <a href="#fan" data-route="fan">Fan app</a>
+          <a href="#influencer" data-route="influencer">Influencer</a>
+          <a href="#wallet" data-route="wallet">Wallet</a>
+        </nav>
+
+        <div class="sidebar-card">
+          <span class="eyebrow">Loop MVP</span>
+          <p>Influencer crea campana, fan acepta Travelgram, participa y gana millas.</p>
+        </div>
+      </aside>
+
+      <main class="main">
+        <section class="phone-frame">
+          <header class="phone-status">
+            <span>9:41</span>
+            <span>Local demo</span>
+          </header>
+
+          <div id="view" class="screen" aria-live="polite"></div>
+
+          <footer class="tabbar">
+            <button data-route="instagram" type="button">IG</button>
+            <button data-route="fan" type="button">Fan</button>
+            <button data-route="influencer" type="button">Pro</button>
+            <button data-route="wallet" type="button">Wallet</button>
+          </footer>
+        </section>
+
+        <section class="inspector">
+          <div>
+            <span class="eyebrow">Servidor</span>
+            <h1>Cliente-servidor local funcionando</h1>
+            <p>
+              Esta demo usa una API local fakeada para validar el flujo principal antes de tocar
+              Instagram real, aerolineas o APK.
+            </p>
+          </div>
+
+          <div class="metric-grid" id="metrics"></div>
+
+          <div class="panel">
+            <h2>Eventos recientes</h2>
+            <div id="event-log" class="event-log"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

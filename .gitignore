@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.vercel/
+*.log
+
+# Local documents and packaged exports
+*.pdf
+*.docx
+*.xlsx
+*.zip
+travelgram-vercel-demo*/

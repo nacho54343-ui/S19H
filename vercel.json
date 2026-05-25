@@ -1,0 +1,26 @@
+{
+  "version": 2,
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/instagram",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/fan",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/influencer",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/wallet",
+      "destination": "/index.html"
+    }
+  ]
+}

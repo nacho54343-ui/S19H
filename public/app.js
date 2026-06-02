@@ -72,9 +72,11 @@ function fan() {
 
 function renderMetrics() {
   const current = campaign();
+  const spent = current.poolTotal - current.poolRemaining;
+  const progress = Math.max(0, Math.min(100, Math.round((spent / current.poolTotal) * 100)));
   metrics.innerHTML = [
-    ["Pool disponible", miles(current.poolRemaining)],
-    ["Likes campana", compact(current.likes)],
+    ["Millas repartidas", miles(spent)],
+    ["Activacion pool", `${progress}%`],
     ["Wallet fan", miles(fan().wallet)],
   ]
     .map(
@@ -120,26 +122,32 @@ function renderInstagram() {
   const pro = influencer();
   view.innerHTML = `
     <div class="stack">
+      <div class="beta-strip">
+        <span>Beta privada</span>
+        <strong>Campana verificada</strong>
+      </div>
+
       <div class="post-card">
         <div class="profile-line">
           <div class="avatar">LV</div>
           <div>
             <strong>${pro.name}</strong>
-            <span>${pro.handle} · patrocinado</span>
+            <span>${pro.handle} - colaboracion Travelgram</span>
           </div>
         </div>
 
-        <div class="post-media">
+        <div class="post-media concert-visual">
+          <span class="media-kicker">Live rewards</span>
           <strong>${current.title}</strong>
         </div>
 
         <div class="row">
-          <span class="pill">Campana Travelgram</span>
+          <span class="pill">Miles drop activo</span>
           <strong>${miles(current.poolRemaining)}</strong>
         </div>
 
         <p class="muted">
-          Dale like, entra en Travelgram y gana millas para viajar a mi proximo show.
+          Participa desde Travelgram y acumula millas para viajar al proximo show.
         </p>
 
         <button class="btn full coral" type="button" data-action="use-travelgram">
@@ -150,7 +158,7 @@ function renderInstagram() {
       <div class="campaign-card">
         <span class="eyebrow">Simulacion Instagram</span>
         <p class="muted">
-          En producto real esto vendria desde link en bio, story, anuncio o integracion permitida por Meta.
+          Entrada pensada para link en bio, story, anuncio o integracion permitida por Meta.
         </p>
       </div>
     </div>
@@ -164,7 +172,7 @@ function renderFan() {
     <div class="stack">
       <div class="hero-card">
         <span class="eyebrow">Fan app</span>
-        <h1>Gana millas con tus artistas favoritos</h1>
+        <h1>Gana millas con tus creadores favoritos</h1>
         <p>${fan().name}, participa en campanas verificadas y acumula millas Travelgram.</p>
       </div>
 
@@ -173,12 +181,18 @@ function renderFan() {
           <div class="avatar">LV</div>
           <div>
             <strong>${pro.name}</strong>
-            <span>${compact(pro.followers)} seguidores · verificada</span>
+            <span>${compact(pro.followers)} seguidores - verificada</span>
           </div>
         </div>
 
         <h2>${current.title}</h2>
         <p class="muted">${current.subtitle}</p>
+
+        <div class="route-card">
+          <span>Madrid</span>
+          <strong>MEX</strong>
+          <span>Miami</span>
+        </div>
 
         <ul class="reward-list">
           ${current.rewards
@@ -216,6 +230,15 @@ function renderInfluencer() {
           <span class="pill">${current.status}</span>
         </div>
         <h2>${current.title}</h2>
+        <div class="progress-card">
+          <div class="row">
+            <span>Pool utilizado</span>
+            <strong>${Math.round(((current.poolTotal - current.poolRemaining) / current.poolTotal) * 100)}%</strong>
+          </div>
+          <div class="progress-track">
+            <span style="width: ${Math.round(((current.poolTotal - current.poolRemaining) / current.poolTotal) * 100)}%"></span>
+          </div>
+        </div>
         <ul class="stat-list">
           <li><span>Likes</span><strong>${compact(current.likes)}</strong></li>
           <li><span>Comentarios</span><strong>${compact(current.comments)}</strong></li>
@@ -244,9 +267,9 @@ function renderWallet() {
   view.innerHTML = `
     <div class="stack">
       <div class="wallet-balance">
-        <span>Saldo Travelgram</span>
+        <span>Wallet Travelgram</span>
         <strong>${miles(fan().wallet)}</strong>
-        <small>Millas internas para demo local</small>
+        <small>Saldo beta acumulado por acciones verificadas</small>
       </div>
 
       <div class="stack">
@@ -256,7 +279,7 @@ function renderWallet() {
               <div class="wallet-row">
                 <div>
                   <strong>${labelForAction(entry.action)}</strong>
-                  <small>${entry.status} · ${new Date(entry.createdAt).toLocaleString("es-ES")}</small>
+                  <small>${entry.status} - ${new Date(entry.createdAt).toLocaleString("es-ES")}</small>
                 </div>
                 <strong>+${entry.amount}</strong>
               </div>
